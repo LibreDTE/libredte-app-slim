@@ -6,14 +6,13 @@ import json
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import ProtectedError, QuerySet
 from django.forms import BaseFormSet, Form
-from django.forms.utils import ErrorDict
 from django.http import (
     FileResponse,
     Http404,
@@ -549,12 +548,9 @@ def _form_errors(
     ):
         for index, row_errors in enumerate(formset.errors):
             if row_errors:
-                # `formset.errors` trae un `ErrorDict` por fila (no
-                # `ErrorList`, como declara el stub de Django) —
-                # `.items()` es real en tiempo de ejecución.
                 errors[f'{prefix}-{index}'] = {
                     field: [str(message) for message in messages_]
-                    for field, messages_ in cast(ErrorDict, row_errors).items()
+                    for field, messages_ in row_errors.items()
                 }
     return errors
 

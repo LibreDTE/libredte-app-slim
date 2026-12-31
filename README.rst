@@ -40,8 +40,30 @@ Estructura
 Las apps bajo ``apps/`` se importan con su ruta completa (ej.
 ``apps.billing``, no ``billing``).
 
+Docker
+------
+
+El stack `libredte-docker-slim <https://github.com/LibreDTE/libredte-docker-slim>`_ levanta la aplicación completa: servidor web, workers, PostgreSQL, Valkey y la API de LibreDTE Lib Core.
+
+.. code-block:: bash
+
+    git clone https://github.com/LibreDTE/libredte-docker-slim.git
+    cd libredte-docker-slim
+    cp .env.example .env
+    docker compose up -d
+    docker compose logs -f setup   # esperar "==> Listo"
+
+La aplicación queda en http://localhost:8080 con datos de demostración
+(usuario ``demo`` / ``Slim123%``).
+
+Con ``SLIM_VERSION=`` (vacío) en ``.env``, la imagen se construye desde
+la rama ``master`` en vez de descargar la versión publicada.
+
 Desarrollo
 ----------
+
+Requiere Python 3.14 o superior: ``make install-dev`` crea el entorno
+virtual ``.venv`` con el ``python3`` del sistema.
 
 .. code-block:: bash
 
@@ -52,8 +74,14 @@ Desarrollo
     make check             # ruff + mypy + tests
     make run               # runserver
 
-Con la base vacía, ``make run`` pide crear el primer usuario y
-contribuyente desde el navegador.
+La aplicación queda en http://localhost:8000. Con la base vacía, pide
+crear el primer usuario y contribuyente desde el navegador.
+
+``make seed`` y ``make seed-demo`` necesitan conexión a la API de
+LibreDTE Lib Core. Por defecto se usa ``https://core.libredte.cl/api``,
+que no requiere token y tiene un límite de consultas. Para usar otra, se
+definen ``PLUGIN_LIBREDTE_BACKEND_API_URL`` y, si la API lo exige,
+``PLUGIN_LIBREDTE_BACKEND_API_TOKEN`` en ``.env``.
 
 Datos de prueba (opcional)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
